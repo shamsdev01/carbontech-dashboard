@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import { Wallet, TrendingUp, ArrowLeftRight, CreditCard, Bell, User, Menu } from 'lucide-react';
+import { Wallet, TrendingUp, ArrowLeftRight, CreditCard, Bell, User, Menu, Settings, Send, LayoutDashboard, CircleAlert } from 'lucide-react';
 import StatCard from './StatCard';
 import ChartCard from './ChartCard';
 
@@ -27,7 +27,7 @@ const CarbontechDashboard = () => {
               
               <nav className="hidden lg:flex items-center gap-6">
                 <a href="#" className="flex items-center gap-2 text-blue-600 font-medium text-sm">
-                  <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
+                  <LayoutDashboard className="w-4 h-4" />
                   Dashboard
                 </a>
                 <a href="#" className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-sm">
@@ -35,15 +35,15 @@ const CarbontechDashboard = () => {
                   Wallets
                 </a>
                 <a href="#" className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-sm">
-                  <ArrowLeftRight className="w-4 h-4" />
+                  <Send className="w-4 h-4" />
                   Bank Transfer
                 </a>
                 <a href="#" className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-sm">
-                  <CreditCard className="w-4 h-4" />
+                  <ArrowLeftRight className="w-4 h-4" />
                   Transactions
                 </a>
                 <a href="#" className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-sm">
-                  <TrendingUp className="w-4 h-4" />
+                  <Settings className="w-4 h-4" />
                   Settings
                 </a>
               </nav>
@@ -82,7 +82,7 @@ const CarbontechDashboard = () => {
           {mobileMenuOpen && (
             <nav className="lg:hidden mt-4 pt-4 border-t border-gray-200 space-y-2">
               <a href="#" className="flex items-center gap-2 text-blue-600 font-medium text-sm py-2">
-                <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
+                <LayoutDashboard className="w-4 h-4" />
                 Dashboard
               </a>
               <a href="#" className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-sm py-2">
@@ -90,15 +90,15 @@ const CarbontechDashboard = () => {
                 Wallets
               </a>
               <a href="#" className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-sm py-2">
-                <ArrowLeftRight className="w-4 h-4" />
+                <Send className="w-4 h-4" />
                 Bank Transfer
               </a>
               <a href="#" className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-sm py-2">
-                <CreditCard className="w-4 h-4" />
+                <ArrowLeftRight className="w-4 h-4" />
                 Transactions
               </a>
               <a href="#" className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-sm py-2">
-                <TrendingUp className="w-4 h-4" />
+                <Settings className="w-4 h-4" />
                 Settings
               </a>
             </nav>
@@ -109,9 +109,7 @@ const CarbontechDashboard = () => {
       <div className="bg-yellow-50 border-b border-yellow-100">
         <div className="px-4 lg:px-8 py-3">
           <div className="flex items-center justify-center gap-2 text-sm">
-            <div className="w-5 h-5 rounded-full border-2 border-yellow-600 flex items-center justify-center">
-              <span className="text-yellow-600 text-xs font-bold">!</span>
-            </div>
+            <CircleAlert className="w-5 h-5 text-yellow-600" />
             <span className="text-gray-700">
               Set up your business profile to unlock all features. 
               <button className="ml-2 text-blue-600 hover:underline font-medium">
