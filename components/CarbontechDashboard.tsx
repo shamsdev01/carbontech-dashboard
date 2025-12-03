@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import { Wallet, TrendingUp, ArrowLeftRight, CreditCard, Bell, User, Menu, Settings, Send, LayoutDashboard, CircleAlert } from 'lucide-react';
+import { Wallet, TrendingUp, ArrowLeftRight, CreditCard, Bell, CircleUserRound, Menu, Settings, Send, LayoutDashboard, CircleAlert, ChevronDown, ArrowUp, ArrowDown } from 'lucide-react';
 import StatCard from './StatCard';
 import ChartCard from './ChartCard';
 
@@ -53,20 +53,32 @@ const CarbontechDashboard = () => {
               <div className="hidden md:flex items-center gap-2">
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input type="checkbox" className="sr-only peer" defaultChecked aria-label="Toggle live mode" />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
                 </label>
                 <span className="text-sm font-medium text-gray-700">Live</span>
               </div>
               
-              <span className="hidden md:inline text-sm text-yellow-600 font-medium">Pending</span>
+              <div className="hidden md:block w-px h-4 bg-gray-300"></div>
               
-              <button className="p-2 hover:bg-gray-100 rounded-lg" aria-label="Notifications">
+              <span className="hidden md:flex items-center gap-1.5 text-sm text-yellow-600 font-medium px-3 py-1 border border-gray-300 rounded-lg">
+                <span className="w-1.5 h-1.5 bg-yellow-600 rounded-full"></span>
+                Pending
+              </span>
+              
+              <div className="hidden md:block w-px h-4 bg-gray-300"></div>
+              
+              <button className="hidden md:block p-2 hover:bg-gray-100 rounded-lg" aria-label="Notifications">
                 <Bell className="w-5 h-5 text-gray-600" />
               </button>
               
-              <button className="p-2 hover:bg-gray-100 rounded-lg" aria-label="User profile">
-                <User className="w-5 h-5 text-gray-600" />
-              </button>
+              <div className="hidden md:block w-px h-4 bg-gray-300"></div>
+              
+              <div className="hidden md:flex items-center gap-1">
+                <button className="p-2 hover:bg-gray-100 rounded-lg" aria-label="User profile">
+                  <CircleUserRound className="w-5 h-5 text-gray-600" />
+                </button>
+                <ChevronDown className="w-4 h-4 text-gray-600" />
+              </div>
 
               <button 
                 className="lg:hidden p-2 hover:bg-gray-100 rounded-lg"
@@ -146,7 +158,11 @@ const CarbontechDashboard = () => {
             onAction={() => console.log('Bank Transfer')}
           />
           <StatCard
-            icon={<TrendingUp className="w-4 h-4" />}
+            icon={
+              <div className="p-1 border border-gray-300 rounded">
+                <ArrowUp className="w-4 h-4" />
+              </div>
+            }
             title="Total Inflow"
             amount="₦0.00"
             subtitle="No inflow recorded"
@@ -154,7 +170,11 @@ const CarbontechDashboard = () => {
             onAction={() => console.log('View Transactions')}
           />
           <StatCard
-            icon={<TrendingUp className="w-4 h-4 rotate-180" />}
+            icon={
+              <div className="p-1 border border-gray-300 rounded">
+                <ArrowDown className="w-4 h-4" />
+              </div>
+            }
             title="Total Outflow"
             amount="₦0.00"
             subtitle="No outflow recorded"
